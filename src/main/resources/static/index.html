@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Smart Placement Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Smart Placement Portal</h1>
+
+        <p>Placement opportunities in one place.</p>
+
+        <!-- STUDENT REGISTRATION -->
+        <section>
+
+            <h2>Student Registration</h2>
+
+            <form id="register">
+
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Full name"
+                    required>
+
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="Email address"
+                    required>
+
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Password (minimum 8 characters)"
+                    minlength="8"
+                    required>
+
+                <input
+                    id="branch"
+                    type="text"
+                    placeholder="Branch e.g. IT"
+                    required>
+
+                <input
+                    id="cgpa"
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="10"
+                    placeholder="CGPA"
+                    required>
+
+                <input
+                    id="backlogs"
+                    type="number"
+                    min="0"
+                    placeholder="Active backlogs"
+                    value="0"
+                    required>
+
+                <input
+                    id="year"
+                    type="number"
+                    placeholder="Graduation year e.g. 2028"
+                    required>
+
+                <button type="submit">
+                    Register as Student
+                </button>
+
+            </form>
+
+            <p>
+                Already registered?
+                <a href="login.html">Login here</a>
+            </p>
+
+        </section>
+
+        <!-- PUBLIC JOB OPENINGS -->
+        <section>
+
+            <h2>Public Job Openings</h2>
+
+            <p>
+                Explore available placement opportunities.
+            </p>
+
+            <button id="load" type="button">
+                Load Jobs
+            </button>
+
+            <div id="jobs"></div>
+
+        </section>
+
+        <p id="message"></p>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>

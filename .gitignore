@@ -1,0 +1,13 @@
+target/
+.classpath
+.project
+.settings/
+.metadata/
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+*.log
+uploads/
+resumes/
