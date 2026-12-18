@@ -1,48 +1,125 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Smart Placement - Dashboard</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
     <main>
+
         <header class="top">
+
             <div>
                 <h1>Smart Placement Portal</h1>
                 <p>Your career journey starts here.</p>
             </div>
+
             <button id="logout">Logout</button>
+
         </header>
 
         <section>
+
             <h2 id="welcome">Welcome, Student!</h2>
+
             <p>Manage your placement activities from one place.</p>
+
         </section>
 
         <section>
+
             <h2>My Profile</h2>
+
             <div id="profile">Loading profile...</div>
+
         </section>
 
         <section>
+
             <h2>Available Jobs</h2>
+
             <p>Check your eligibility and apply for opportunities.</p>
+
             <button id="load">Find Available Jobs</button>
+
             <div id="jobs"></div>
+
         </section>
 
         <section>
+
             <h2>My Applications</h2>
+
             <button id="myApplications">View My Applications</button>
+
             <div id="applications"></div>
+
+        </section>
+
+        <!-- AI RESUME ANALYZER -->
+
+        <section id="resumeAnalyzer">
+
+            <h2>AI Resume Analyzer</h2>
+
+            <p>
+                Upload your resume and get AI-powered feedback
+                on your technical skills and projects.
+            </p>
+
+            <form id="resumeUploadForm">
+
+                <label for="resumeFile">
+                    Select your resume (PDF only):
+                </label>
+
+                <br><br>
+
+                <input
+                    type="file"
+                    id="resumeFile"
+                    accept=".pdf,application/pdf"
+                    required
+                >
+
+                <br><br>
+
+                <button type="submit">
+                    Analyze My Resume
+                </button>
+
+            </form>
+
+            <div id="resumeMessage"></div>
+
+            <div id="resumeResult"></div>
+
+            <hr>
+
+            <h3>My Previous Resume Analyses</h3>
+
+            <button id="loadResumeHistory">
+                View Analysis History
+            </button>
+
+            <div id="resumeHistory"></div>
+
         </section>
 
         <p id="message"></p>
+
     </main>
 
     <script src="app.js"></script>
+
 </body>
+
 </html>

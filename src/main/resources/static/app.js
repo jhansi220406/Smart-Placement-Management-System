@@ -336,3 +336,204 @@ if (logoutButton) {
         }
     });
 }
+// =====================================
+
+// AI RESUME ANALYZER
+
+// =====================================
+
+const resumeForm = document.getElementById("resumeUploadForm");
+
+if (resumeForm) {
+
+    resumeForm.addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        const fileInput = document.getElementById("resumeFile");
+
+        const messageBox = document.getElementById("resumeMessage");
+
+        const resultBox = document.getElementById("resumeResult");
+
+        const file = fileInput.files[0];
+
+        if (!file) {
+
+            messageBox.textContent = "Please select a PDF file.";
+
+            return;
+
+        }
+
+        if (!file.name.toLowerCase().endsWith(".pdf")) {
+
+            messageBox.textContent = "Only PDF files are allowed.";
+
+            return;
+
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+
+            messageBox.textContent = "File size must be less than 5 MB.";
+
+            return;
+
+        }
+
+        const formData = new FormData();
+
+        formData.append("file", file);
+
+        messageBox.textContent = "Analyzing your resume... Please wait.";
+
+        resultBox.replaceChildren();
+
+        try {
+
+            const response = await fetch(API + "/resume/upload", {
+
+                method: "POST",
+
+                credentials: "same-origin",
+
+                body: formData
+
+            });
+
+            const data = await readResponse(response);
+
+            if (!response.ok) {
+
+                throw Error(data.message || "Resume analysis failed");
+
+            }
+
+            messageBox.textContent = data.message;
+
+            const heading = document.createElement("h3");
+
+            heading.textContent = "Your AI Resume Analysis";
+
+            const analysis = document.createElement("pre");
+
+            analysis.textContent = data.analysis;
+
+            analysis.style.whiteSpace = "pre-wrap";
+
+            resultBox.append(heading, analysis);
+
+            fileInput.value = "";
+
+            loadResumeHistory();
+
+        } catch (error) {
+
+            messageBox.textContent =
+
+                "Error: " + error.message;
+
+        }
+
+    });
+
+}
+
+
+// =====================================
+
+// RESUME ANALYSIS HISTORY
+
+// =====================================
+
+const historyButton =
+
+    document.getElementById("loadResumeHistory");
+
+if (historyButton) {
+
+    historyButton.addEventListener("click", loadResumeHistory);
+
+}
+
+
+async function loadResumeHistory() {
+
+    const historyBox =
+
+        document.getElementById("resumeHistory");
+
+    if (!historyBox) return;
+
+    historyBox.textContent = "Loading history...";
+
+    try {
+
+        const response = await fetch(API + "/resume/history", {
+
+            method: "GET",
+
+            credentials: "same-origin"
+
+        });
+
+        const data = await readResponse(response);
+
+        if (!response.ok) {
+
+            throw Error(data.message || "Unable to load history");
+
+        }
+
+        historyBox.replaceChildren();
+
+        if (data.length === 0) {
+
+            historyBox.textContent =
+
+                "No previous resume analyses found.";
+
+            return;
+
+        }
+
+        data.forEach(item => {
+
+            const container = document.createElement("div");
+
+            container.className = "job";
+
+            const title = document.createElement("h3");
+
+            title.textContent = item.fileName;
+
+            const date = document.createElement("p");
+
+            date.textContent =
+
+                "Analyzed on: " +
+
+                new Date(item.analyzedAt).toLocaleString();
+
+            const analysis = document.createElement("pre");
+
+            analysis.textContent = item.analysis;
+
+            analysis.style.whiteSpace = "pre-wrap";
+
+            container.append(title, date, analysis);
+
+            historyBox.appendChild(container);
+
+        });
+
+    } catch (error) {
+
+        historyBox.textContent =
+
+            "History error: " + error.message;
+
+    }
+
+}
